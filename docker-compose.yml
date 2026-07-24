@@ -1,0 +1,28 @@
+services:
+  gpt-register:
+    container_name: gpt-register
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    ports:
+      # 仅允许本机访问，配合 1Panel 反向代理
+      - "127.0.0.1:8765:8765"
+
+    environment:
+      TZ: Asia/Shanghai
+      OTP_TIMEOUT: "120"
+      WEBUI_ALLOW_LOGIN: "0"
+      OAUTH_CODEX_RT_EXCHANGE: "1"
+
+      # 需要代理时填写：
+      # PROXY: "socks5://用户名:密码@代理地址:端口"
+
+    volumes:
+      - ./deploy-data/webui.db:/app/webui/webui.db
+      - ./deploy-data/logs:/app/webui/logs
+      - ./deploy-data/codex_auth:/app/data/codex_auth
+      - ./deploy-data/outputs:/app/outputs
