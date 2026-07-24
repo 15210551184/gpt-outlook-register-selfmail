@@ -1,0 +1,12 @@
+.git
+.gitignore
+__pycache__
+*.pyc
+*.pyo
+.venv
+venv
+webui/webui.db
+webui/logs
+data
+outputs
+account_*.json
